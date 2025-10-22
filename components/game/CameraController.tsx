@@ -1,41 +1,40 @@
 'use client'
 
-import { useRef, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { useGameStore } from '@/lib/store/gameStore'
 import * as THREE from 'three'
 
 export default function CameraController() {
   const { camera } = useThree()
-  const playerX = useGameStore((state) => state.playerX)
   const [isMobile, setIsMobile] = useState(false)
-  const targetX = useRef(0)
 
-  // Detect if mobile
+  // Detect if mobile and adjust camera
   useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768)
+      const mobile = window.innerWidth < 768
+      setIsMobile(mobile)
+      
+      if (mobile) {
+        // Mobile: Zoom out significantly more for all lanes to be visible
+        camera.position.set(0, 12, 15)  // Much higher and farther back
+        camera.fov = 75  // Wider field of view
+        camera.updateProjectionMatrix()
+      } else {
+        // Desktop: Normal view
+        camera.position.set(0, 5, 10)
+        camera.fov = 60
+        camera.updateProjectionMatrix()
+      }
     }
     
     checkMobile()
     window.addEventListener('resize', checkMobile)
     return () => window.removeEventListener('resize', checkMobile)
-  }, [])
+  }, [camera])
 
-  useFrame((state, delta) => {
-    if (!isMobile) {
-      // Desktop: Keep camera centered
-      camera.position.x = THREE.MathUtils.lerp(camera.position.x, 0, delta * 5)
-      camera.lookAt(0, 0, 0)
-      return
-    }
-
-    // Mobile: Follow player horizontally with smooth lerp
-    targetX.current = playerX
-    camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetX.current, delta * 8)
-    
-    // Keep camera looking at the player's position
-    camera.lookAt(playerX, 0, 0)
+  useFrame(() => {
+    // Keep camera looking at center
+    camera.lookAt(0, 0, 0)
   })
 
   return null

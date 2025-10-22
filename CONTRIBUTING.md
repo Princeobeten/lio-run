@@ -1,6 +1,6 @@
-# Contributing to Lio Run
+# Contributing to LiWu Run
 
-Thank you for your interest in contributing to Lio Run! We welcome contributions from everyone.
+Thank you for your interest in contributing to LiWu Run! We welcome contributions from everyone.
 
 ## 🤝 How to Contribute
 

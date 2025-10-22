@@ -1,4 +1,4 @@
-# Lio Run - Setup Guide
+# LiWu Run - Setup Guide
 
 ## Prerequisites
 - Node.js 18+ installed

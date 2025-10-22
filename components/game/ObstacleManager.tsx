@@ -29,7 +29,10 @@ export default function ObstacleManager() {
   const distance = useRef(0)
 
   useFrame((state, delta) => {
-    if (gameState !== 'playing') return
+    if (gameState !== 'playing') {
+      // Pause: Don't update anything
+      return
+    }
 
     // Update distance
     const newDistance = distance.current + speed * delta
@@ -50,7 +53,7 @@ export default function ObstacleManager() {
     if (spawnTimer.current > spawnInterval) {
       spawnTimer.current = 0
       
-      const lanes = [-6, -3, 0, 3, 6]
+      const lanes = [-4.5, -2.25, 0, 2.25, 4.5]
       const randomLane = lanes[Math.floor(Math.random() * lanes.length)]
       const types: Array<'box' | 'cone' | 'cylinder'> = ['box', 'cone', 'cylinder']
       const randomType = types[Math.floor(Math.random() * types.length)]
@@ -59,7 +62,7 @@ export default function ObstacleManager() {
         ...prev,
         {
           id: nextId.current++,
-          position: new THREE.Vector3(randomLane, 0.5, -20),
+          position: new THREE.Vector3(randomLane, 0.4, -20),
           type: randomType,
         },
       ])
@@ -106,14 +109,15 @@ export default function ObstacleManager() {
 
 function Obstacle({ position, type }: Obstacle) {
   const meshRef = useRef<THREE.Mesh>(null)
+  const gameState = useGameStore((state) => state.gameState)
 
   useFrame((state) => {
-    if (!meshRef.current) return
+    if (!meshRef.current || gameState !== 'playing') return
     meshRef.current.rotation.y += 0.02
   })
 
   return (
-    <mesh ref={meshRef} position={position} castShadow>
+    <mesh ref={meshRef} position={position} castShadow scale={0.8}>
       {type === 'box' && <boxGeometry args={[1, 1, 1]} />}
       {type === 'cone' && <coneGeometry args={[0.6, 1.5, 8]} />}
       {type === 'cylinder' && <cylinderGeometry args={[0.5, 0.5, 1.5, 8]} />}

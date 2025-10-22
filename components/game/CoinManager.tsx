@@ -23,7 +23,10 @@ export default function CoinManager() {
   const collectCoin = useGameStore((state) => state.collectCoin)
 
   useFrame((state, delta) => {
-    if (gameState !== 'playing') return
+    if (gameState !== 'playing') {
+      // Pause: Don't update anything
+      return
+    }
 
     // Spawn coins
     spawnTimer.current += delta
@@ -32,7 +35,7 @@ export default function CoinManager() {
     if (spawnTimer.current > spawnInterval) {
       spawnTimer.current = 0
       
-      const lanes = [-6, -3, 0, 3, 6]
+      const lanes = [-4.5, -2.25, 0, 2.25, 4.5]
       const randomLane = lanes[Math.floor(Math.random() * lanes.length)]
       
       // Sometimes spawn a line of coins
@@ -42,7 +45,7 @@ export default function CoinManager() {
             ...prev,
             {
               id: nextId.current++,
-              position: new THREE.Vector3(randomLane, 1.5, -20 - i * 2),
+              position: new THREE.Vector3(randomLane, 1.3, -20 - i * 2),
             },
           ])
         }
@@ -51,7 +54,7 @@ export default function CoinManager() {
           ...prev,
           {
             id: nextId.current++,
-            position: new THREE.Vector3(randomLane, 1.5, -20),
+            position: new THREE.Vector3(randomLane, 1.3, -20),
           },
         ])
       }
@@ -98,15 +101,16 @@ export default function CoinManager() {
 
 function Coin({ position }: { position: THREE.Vector3 }) {
   const meshRef = useRef<THREE.Group>(null)
+  const gameState = useGameStore((state) => state.gameState)
 
   useFrame((state) => {
-    if (!meshRef.current) return
+    if (!meshRef.current || gameState !== 'playing') return
     meshRef.current.rotation.y += 0.05
     meshRef.current.position.y = position.y + Math.sin(state.clock.elapsedTime * 3) * 0.1
   })
 
   return (
-    <group ref={meshRef} position={position}>
+    <group ref={meshRef} position={position} scale={0.8}>
       <mesh castShadow>
         <cylinderGeometry args={[0.4, 0.4, 0.1, 16]} />
         <meshStandardMaterial color="#ffd700" metalness={0.8} roughness={0.2} />

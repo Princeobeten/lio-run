@@ -27,7 +27,7 @@ export default function Home() {
     <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-purple-600 via-pink-500 to-red-500 p-4 sm:p-6 lg:p-8">
       <div className="text-center max-w-2xl w-full">
         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-4 sm:mb-6 drop-shadow-2xl">
-          Lio Run
+          LiWu Run
         </h1>
         <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-8 sm:mb-12 drop-shadow-lg px-4">
           An Epic 3D Endless Runner Adventure

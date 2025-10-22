@@ -19,7 +19,7 @@ export default function GameMenu() {
       <div className="bg-gradient-to-br from-purple-600/90 to-pink-600/90 backdrop-blur-lg rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 max-w-2xl w-full mx-4 border-2 sm:border-4 border-white/30 shadow-2xl overflow-y-auto max-h-[90vh]">
         <div className="text-center">
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-3 sm:mb-4 drop-shadow-2xl">
-            Lio Run
+            LiWu Run
           </h1>
           <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-6 sm:mb-8">
             Welcome, {user?.email?.split('@')[0] || 'Player'}!

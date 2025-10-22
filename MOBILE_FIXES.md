@@ -8,11 +8,11 @@
 **Solution - Responsive Text Sizes**:
 ```tsx
 // Before
-<h1 className="text-7xl ...">Lio Run</h1>
+<h1 className="text-7xl ...">LiWu Run</h1>
 <p className="text-2xl ...">Epic 3D Endless Runner</p>
 
 // After - Progressive sizing
-<h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl ...">Lio Run</h1>
+<h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl ...">LiWu Run</h1>
 <p className="text-lg sm:text-xl md:text-2xl ...">Epic 3D Endless Runner</p>
 ```
 

@@ -1,6 +1,6 @@
 # 🚀 Deployment Guide
 
-This guide will help you deploy Lio Run to production.
+This guide will help you deploy LiWu Run to production.
 
 ## Vercel Deployment (Recommended)
 
@@ -321,5 +321,5 @@ If you encounter issues:
 
 **Congratulations!** 🎉 Your game is now live and ready to play!
 
-Share your deployment URL and let others enjoy Lio Run!
+Share your deployment URL and let others enjoy LiWu Run!
 

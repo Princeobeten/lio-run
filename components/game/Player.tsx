@@ -36,7 +36,7 @@ export default function Player() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (gameState !== 'playing') return
 
-      const laneWidth = 3
+      const laneWidth = 2.25
       const maxLanes = 2
 
       if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
@@ -57,16 +57,17 @@ export default function Player() {
   useFrame((state, delta) => {
     if (!meshRef.current) return
 
-    // Smooth movement to target position
-    const lerpSpeed = 10
-    const newX = THREE.MathUtils.lerp(currentX, targetPosition.current.x, delta * lerpSpeed)
-    setCurrentX(newX)
-
-    meshRef.current.position.x = newX
-    meshRef.current.position.z = 5
-
-    // Bobbing animation when playing
+    // Only allow movement and animation when playing
     if (gameState === 'playing') {
+      // Smooth movement to target position
+      const lerpSpeed = 10
+      const newX = THREE.MathUtils.lerp(currentX, targetPosition.current.x, delta * lerpSpeed)
+      setCurrentX(newX)
+
+      meshRef.current.position.x = newX
+      meshRef.current.position.z = 5
+
+      // Bobbing animation
       const time = state.clock.elapsedTime
       meshRef.current.position.y = 1 + Math.sin(time * 5) * 0.1
       
@@ -107,7 +108,7 @@ export default function Player() {
   const isGlowing = playerCollectCoin
 
   return (
-    <group ref={meshRef} position={[0, 1, 5]} rotation={[0, Math.PI, 0]}>
+    <group ref={meshRef} position={[0, 1, 5]} rotation={[0, Math.PI, 0]} scale={0.9}>
       {/* Glow effect for coin collection */}
       {isGlowing && (
         <pointLight position={[0, 0.5, 0]} intensity={2} distance={3} color="#ffd700" />

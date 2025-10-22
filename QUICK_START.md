@@ -1,6 +1,6 @@
 # ⚡ Quick Start Guide
 
-Get Lio Run running in 5 minutes!
+Get LiWu Run running in 5 minutes!
 
 ## 🚀 Fast Setup
 

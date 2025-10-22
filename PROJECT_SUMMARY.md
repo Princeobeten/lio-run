@@ -1,8 +1,8 @@
-# 🎮 Lio Run - Project Summary
+# 🎮 LiWu Run - Project Summary
 
 ## Overview
 
-Lio Run is a complete, production-ready 3D endless runner game built with modern web technologies. This document provides a comprehensive overview of the implementation.
+LiWu Run is a complete, production-ready 3D endless runner game built with modern web technologies. This document provides a comprehensive overview of the implementation.
 
 ## ✅ Completed Features
 

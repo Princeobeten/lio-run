@@ -29,8 +29,8 @@ export default function GameOver() {
     const saveGameSession = async () => {
       if (!user || saved) return
 
-      const savingToast = toast.loading('Saving your progress...')
       setSaved(true) // Set immediately to prevent double save
+      const savingToast = toast.loading('Saving your progress...')
 
       try {
         // Save game session

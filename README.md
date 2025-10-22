@@ -1,8 +1,8 @@
-# 🎮 Lio Run - 3D Endless Runner Game
+# 🎮 LiWu Run - 3D Endless Runner Game
 
 A modern, full-stack 3D endless runner game built with Next.js, Three.js, and Supabase. Features real-time 3D graphics, user authentication, persistent game data, and competitive leaderboards.
 
-![Lio Run](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js)
+![LiWu Run](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js)
 ![Three.js](https://img.shields.io/badge/Three.js-r150-blue?style=for-the-badge&logo=three.js)
 ![Supabase](https://img.shields.io/badge/Supabase-Auth-green?style=for-the-badge&logo=supabase)
 

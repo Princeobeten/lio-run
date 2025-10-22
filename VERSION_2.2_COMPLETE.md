@@ -1,4 +1,4 @@
-# 🎉 Lio Run v2.2 - Complete Feature Set
+# 🎉 LiWu Run v2.2 - Complete Feature Set
 
 ## All Requested Features Implemented! ✅
 

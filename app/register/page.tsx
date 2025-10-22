@@ -73,7 +73,7 @@ export default function RegisterPage() {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-500 via-blue-500 to-purple-500 p-4">
       <div className="max-w-md w-full bg-white/10 backdrop-blur-lg rounded-2xl shadow-2xl p-8 border border-white/20">
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">Lio Run</h1>
+          <h1 className="text-4xl font-bold text-white mb-2">LiWu Run</h1>
           <p className="text-white/80">Create your account</p>
         </div>
 

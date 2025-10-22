@@ -16,7 +16,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Lio Run - 3D Endless Runner",
+  title: "LiWu Run - 3D Endless Runner",
   description: "An exciting 3D endless runner game built with Next.js and Three.js",
 };
 

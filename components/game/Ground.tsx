@@ -11,7 +11,10 @@ export default function Ground() {
   const gameState = useGameStore((state) => state.gameState)
 
   useFrame((state, delta) => {
-    if (gameState !== 'playing' || !groundRef.current) return
+    if (gameState !== 'playing' || !groundRef.current) {
+      // Pause: Don't animate ground
+      return
+    }
 
     // Move the ground texture to create endless effect
     const texture = (groundRef.current.material as THREE.MeshStandardMaterial).map
@@ -29,7 +32,7 @@ export default function Ground() {
         position={[0, 0, 0]}
         receiveShadow
       >
-        <planeGeometry args={[20, 100]} />
+        <planeGeometry args={[16, 100]} />
         <meshStandardMaterial
           color="#3a7d44"
           roughness={0.8}
@@ -74,12 +77,12 @@ export default function Ground() {
       </mesh>
 
       {/* Side walls */}
-      <mesh position={[-10, 2, 0]} receiveShadow>
+      <mesh position={[-8, 2, 0]} receiveShadow>
         <boxGeometry args={[0.5, 4, 100]} />
         <meshStandardMaterial color="#8b4513" />
       </mesh>
       
-      <mesh position={[10, 2, 0]} receiveShadow>
+      <mesh position={[8, 2, 0]} receiveShadow>
         <boxGeometry args={[0.5, 4, 100]} />
         <meshStandardMaterial color="#8b4513" />
       </mesh>

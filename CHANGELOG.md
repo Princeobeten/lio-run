@@ -1,4 +1,4 @@
-# 📋 Lio Run - Changelog
+# 📋 LiWu Run - Changelog
 
 ## Version 2.0.0 - October 22, 2025
 
