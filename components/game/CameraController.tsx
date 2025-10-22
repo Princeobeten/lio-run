@@ -14,16 +14,19 @@ export default function CameraController() {
       const mobile = window.innerWidth < 768
       setIsMobile(mobile)
       
-      if (mobile) {
-        // Mobile: Zoom out significantly more for all lanes to be visible
-        camera.position.set(0, 12, 15)  // Much higher and farther back
-        camera.fov = 75  // Wider field of view
-        camera.updateProjectionMatrix()
-      } else {
-        // Desktop: Normal view
-        camera.position.set(0, 5, 10)
-        camera.fov = 60
-        camera.updateProjectionMatrix()
+      // Type guard to check if camera is PerspectiveCamera
+      if ('fov' in camera) {
+        if (mobile) {
+          // Mobile: Zoom out significantly more for all lanes to be visible
+          camera.position.set(0, 12, 15)  // Much higher and farther back
+          camera.fov = 75  // Wider field of view
+          camera.updateProjectionMatrix()
+        } else {
+          // Desktop: Normal view
+          camera.position.set(0, 5, 10)
+          camera.fov = 60
+          camera.updateProjectionMatrix()
+        }
       }
     }
     
